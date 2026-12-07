@@ -1,0 +1,241 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background-color: #0f0f0f;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* CONTAINER */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+/* =========================================================
+   THEME TOKENS  (html[data-theme="dark" | "light"])
+   Navbar.jsx shu atributni almashtiradi — butun sayt rangi o'zgaradi
+   ========================================================= */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #090b14;
+  --bg-soft: #0f1220;
+  --text: #ffffff;
+  --text-soft: #a4abc2;
+  --text-mute: #6f7794;
+  --border: rgba(255, 255, 255, 0.08);
+
+  --accent: #8b7cff;
+  --accent-strong: #6f5ff2;
+  --accent-contrast: #ffffff;
+  --accent-glow: rgba(139, 124, 255, 0.45);
+  --green: #5fe0a3;
+
+  --header-bg: rgba(9, 11, 20, 0.66);
+  --pill-bg: rgba(255, 255, 255, 0.05);
+  --pill-thumb: rgba(139, 124, 255, 0.22);
+  --pill-thumb-text: #ffffff;
+
+  --badge-bg: rgba(95, 224, 163, 0.1);
+  --badge-border: rgba(95, 224, 163, 0.22);
+  --badge-text: #b8f2d6;
+
+  --ghost-bg: rgba(255, 255, 255, 0.04);
+  --ghost-border: rgba(255, 255, 255, 0.12);
+
+  --win-bg: #121629;
+  --win-border: rgba(255, 255, 255, 0.09);
+  --photo-bg: #221c44;
+  --code-bg: #161b30;
+  --code-text: #c9d0ea;
+  --tok-key: #5fe0a3;
+  --tok-str: #f0b073;
+  --tok-val: #74b7ff;
+
+  /* fon effekti */
+  --particle: 139, 124, 255;
+  --blob-1: rgba(111, 95, 242, 0.42);
+  --blob-2: rgba(56, 189, 248, 0.26);
+  --blob-3: rgba(95, 224, 163, 0.2);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --spot: rgba(139, 124, 255, 0.16);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f8faf9;
+  --bg-soft: #ffffff;
+  --text: #0f1a14;
+  --text-soft: #4b5862;
+  --text-mute: #7b8791;
+  --border: rgba(15, 26, 20, 0.1);
+
+  --accent: #8b7cff;
+  --accent-strong: #6f5ff2;
+  --accent-contrast: #ffffff;
+  --accent-glow: rgba(139, 124, 255, 0.35);
+  --green: #0d8a56;
+
+  --header-bg: rgba(248, 250, 249, 0.72);
+  --pill-bg: rgba(15, 26, 20, 0.05);
+  --pill-thumb: #ffffff;
+  --pill-thumb-text: #0f1a14;
+
+  --badge-bg: #e0f6ee;
+  --badge-border: rgba(13, 138, 86, 0.2);
+  --badge-text: #0b6b46;
+
+  --ghost-bg: rgba(15, 26, 20, 0.04);
+  --ghost-border: rgba(15, 26, 20, 0.12);
+
+  --win-bg: #131a2c;
+  --win-border: rgba(15, 26, 20, 0.2);
+  --photo-bg: #221c44;
+  --code-bg: #edf4ef;
+  --code-text: #1b2b22;
+  --tok-key: #0d8a56;
+  --tok-str: #c2570c;
+  --tok-val: #1d5fd6;
+
+  --particle: 111, 95, 242;
+  --blob-1: rgba(139, 124, 255, 0.32);
+  --blob-2: rgba(56, 189, 248, 0.22);
+  --blob-3: rgba(52, 211, 153, 0.24);
+  --grid-line: rgba(15, 26, 20, 0.05);
+  --spot: rgba(139, 124, 255, 0.14);
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   THEME ALMASHTIRISH ANIMATSIYASI
+   (tugma turgan joydan doira bo'lib yoyiladi — View Transitions API)
+   ========================================================= */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-reveal 0.75s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--tx, 50%) var(--ty, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--tx, 50%) var(--ty, 0));
+  }
+}
+
+/* view-transition paytida oddiy transitionlar xalaqit bermasin */
+.theme-anim *,
+.theme-anim *::before,
+.theme-anim *::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:root,
+:root[data-theme="dark"] {
+  --tool-bg: rgba(255, 255, 255, 0.03);
+  --tool-border: rgba(255, 255, 255, 0.09);
+  --dot: rgba(255, 255, 255, 0.2);
+}
+
+:root[data-theme="light"] {
+  --tool-bg: #ffffff;
+  --tool-border: rgba(15, 26, 20, 0.1);
+  --dot: rgba(15, 26, 20, 0.18);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-visible .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.is-visible .reveal.d1 { transition-delay: 0.05s; }
+.is-visible .reveal.d2 { transition-delay: 0.15s; }
+.is-visible .reveal.d3 { transition-delay: 0.25s; }
+.is-visible .reveal.d4 { transition-delay: 0.35s; }
+.is-visible .reveal.d5 { transition-delay: 0.45s; }

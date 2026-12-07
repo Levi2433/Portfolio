@@ -1,0 +1,429 @@
+/* =========================================================
+   HEADER
+   ========================================================= */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 16px 0;
+  border-bottom: 1px solid transparent;
+  transition: padding 0.35s ease, background-color 0.35s ease,
+    border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.header.is-scrolled,
+.header.is-open {
+  padding: 10px 0;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border-bottom-color: var(--border);
+  box-shadow: 0 10px 40px -20px rgba(0, 0, 0, 0.45);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.logo__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  box-shadow: 0 8px 22px -8px var(--accent-glow);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logo:hover .logo__mark {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* ---------- Navigatsiya ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav__link {
+  position: relative;
+  padding: 6px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-soft);
+  transition: color 0.25s ease;
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.nav__link:hover,
+.nav__link.is-active {
+  color: var(--text);
+}
+
+.nav__link:hover::after,
+.nav__link.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- O'ng tomon ---------- */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- CTA tugma ---------- */
+.btn-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 20px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-contrast);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  box-shadow: 0 10px 26px -10px var(--accent-glow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+
+.btn-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -10px var(--accent-glow);
+}
+
+.btn-cta:hover::before {
+  transform: translateX(120%);
+}
+
+.btn-cta svg {
+  transition: transform 0.25s ease;
+}
+
+.btn-cta:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.btn-cta--block {
+  justify-content: center;
+  width: 100%;
+}
+
+/* =========================================================
+   PILL (til va tema tugmalari)
+   ========================================================= */
+.pill {
+  --n: 2;
+  --i: 0;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--pill-bg);
+  border: 1px solid var(--border);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.pill--lang {
+  --n: 3;
+}
+
+.pill[data-index="1"] {
+  --i: 1;
+}
+
+.pill[data-index="2"] {
+  --i: 2;
+}
+
+.pill__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / var(--n));
+  height: calc(100% - 6px);
+  border-radius: 8px;
+  background: var(--pill-thumb);
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.3);
+  transform: translateX(calc(var(--i) * 100%));
+  transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.4s ease;
+}
+
+.pill__btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-mute);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.pill__btn:hover {
+  color: var(--text);
+}
+
+.pill__btn.is-active {
+  color: var(--pill-thumb-text);
+}
+
+/* ---------- Quyosh / Oy animatsiyasi ---------- */
+.ts-icon {
+  flex-shrink: 0;
+  opacity: 0.55;
+  transform: scale(0.85);
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.pill__btn.is-active .ts-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pill__btn.is-active .ts-icon--sun {
+  color: #f59e0b;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.7));
+  animation: icon-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+    sun-spin 14s linear 0.7s infinite;
+}
+
+.pill__btn.is-active .ts-icon--moon {
+  color: #c4b5fd;
+  filter: drop-shadow(0 0 6px rgba(196, 181, 253, 0.6));
+  animation: moon-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+    moon-sway 4s ease-in-out 0.7s infinite;
+}
+
+@keyframes icon-pop {
+  from {
+    transform: scale(0.2) rotate(-180deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes sun-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes moon-in {
+  from {
+    transform: scale(0.2) rotate(120deg) translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes moon-sway {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+/* =========================================================
+   BURGER + MOBIL MENYU
+   ========================================================= */
+.burger {
+  position: relative;
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--pill-bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.burger__icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+}
+
+.burger__icon--close {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+.header.is-open .burger__icon--menu {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+.header.is-open .burger__icon--close {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.drawer {
+  display: none;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1040px) {
+  .nav {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav,
+  .header__actions > .btn-cta,
+  .pill--desktop {
+    display: none;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .drawer {
+    display: block;
+    overflow: hidden;
+    max-height: 0;
+    visibility: hidden;
+    opacity: 0;
+    transition: max-height 0.5s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.3s ease,
+      visibility 0s linear 0.5s;
+  }
+
+  .header.is-open .drawer {
+    max-height: 520px;
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  .drawer__nav {
+    display: grid;
+    padding-top: 14px;
+  }
+
+  .drawer__link {
+    padding: 14px 4px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-soft);
+    border-bottom: 1px solid var(--border);
+    transition: color 0.25s ease, padding-left 0.25s ease;
+  }
+
+  .drawer__link:hover,
+  .drawer__link.is-active {
+    color: var(--text);
+    padding-left: 12px;
+  }
+
+  .drawer__link.is-active {
+    color: var(--accent);
+  }
+
+  .drawer__foot {
+    display: grid;
+    gap: 12px;
+    padding: 18px 0 8px;
+  }
+
+  .drawer__foot .pill {
+    justify-self: start;
+    width: 150px;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .logo__text {
+    font-size: 14px;
+  }
+
+  /* kichik ekranda faqat ikonka ko'rinadi */
+  .pill--theme .pill__label {
+    display: none;
+  }
+
+  .pill--theme .pill__btn {
+    padding: 9px 11px;
+  }
+}
