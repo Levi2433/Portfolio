@@ -8,13 +8,47 @@ const TELEGRAM = { label: '@Abdul1ayevIzzatilla', href: 'https://t.me/Abdul1ayev
 const EMAIL = 'izzatillaabdullayev87@gmail.com'
 const ENDPOINT = import.meta.env.VITE_CONTACT_URL || '/.netlify/functions/contact'
 
+const MIN_MSG = 20
+
+/* ---------- Tekshiruv qoidalari ---------- */
+const validName = (v) => {
+  const s = v.trim()
+  if (!/^\p{L}[\p{L}\s'’.-]{1,59}$/u.test(s)) return false
+  const letters = s.replace(/[^\p{L}]/gu, '')
+  if (letters.length < 2) return false
+  if (/^(.)\1+$/u.test(letters.toLowerCase())) return false
+  return true
+}
+
+const validEmail = (v) =>
+  /^[A-Za-z0-9._%+-]{3,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v.trim())
+
+const validMessage = (v) => {
+  const s = v.trim()
+  return s.length >= MIN_MSG && s.split(/\s+/).length >= 3
+}
+
+const check = (f) => ({
+  name: !validName(f.name),
+  email: !validEmail(f.email),
+  message: !validMessage(f.message),
+})
+
 const Contact = () => {
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [touched, setTouched] = useState({ name: false, email: false, message: false })
   const [status, setStatus] = useState('idle')
   const lang = useLang()
   const t = T[lang].contact
+
+  const bad = check(form)
+  const show = {
+    name: touched.name && bad.name,
+    email: touched.email && bad.email,
+    message: touched.message && bad.message,
+  }
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -35,17 +69,27 @@ const Contact = () => {
     if (status !== 'sending') setStatus('idle')
   }
 
+  const blur = (e) => setTouched({ ...touched, [e.target.name]: true })
+
   const submit = async (e) => {
     e.preventDefault()
+    setTouched({ name: true, email: true, message: true })
+    if (bad.name || bad.email || bad.message) return
+
     setStatus('sending')
     try {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          message: form.message.trim(),
+        }),
       })
       if (!res.ok) throw new Error()
       setForm({ name: '', email: '', message: '' })
+      setTouched({ name: false, email: false, message: false })
       setStatus('sent')
     } catch {
       setStatus('error')
@@ -93,25 +137,65 @@ const Contact = () => {
           </ul>
         </div>
 
-        <form className="contact__form reveal d3" onSubmit={submit}>
+        <form className="contact__form reveal d3" onSubmit={submit} noValidate>
           <h3 className="contact__form-title">{t.formTitle}</h3>
 
-          <label className="field">
+          <label className={`field ${show.name ? 'has-error' : ''}`}>
             <span className="field__label">{t.name}</span>
-            <input name="name" value={form.name} onChange={change} placeholder={t.namePh} required maxLength={80} />
+            <input
+              name="name"
+              value={form.name}
+              onChange={change}
+              onBlur={blur}
+              placeholder={t.namePh}
+              maxLength={60}
+              autoComplete="name"
+              aria-invalid={show.name}
+            />
+            {show.name && <span className="field__error">{t.errName}</span>}
           </label>
 
-          <label className="field">
+          <label className={`field ${show.email ? 'has-error' : ''}`}>
             <span className="field__label">{t.emailLabel}</span>
-            <input name="email" type="email" value={form.email} onChange={change} placeholder="alex@email.com" required maxLength={120} />
+            <input
+              name="email"
+              type="email"
+              value={form.email}
+              onChange={change}
+              onBlur={blur}
+              placeholder="alex@email.com"
+              maxLength={120}
+              autoComplete="email"
+              aria-invalid={show.email}
+            />
+            {show.email && <span className="field__error">{t.errEmail}</span>}
           </label>
 
-          <label className="field">
-            <span className="field__label">{t.msg}</span>
-            <textarea name="message" value={form.message} onChange={change} placeholder={t.msgPh} rows={4} required maxLength={2000} />
+          <label className={`field ${show.message ? 'has-error' : ''}`}>
+            <span className="field__label">
+              {t.msg}
+              <span className="field__count">
+                {form.message.trim().length}/2000 · {t.minHint}
+              </span>
+            </span>
+            <textarea
+              name="message"
+              value={form.message}
+              onChange={change}
+              onBlur={blur}
+              placeholder={t.msgPh}
+              rows={5}
+              maxLength={2000}
+              aria-invalid={show.message}
+            />
+            {show.message && <span className="field__error">{t.errMsg}</span>}
           </label>
 
-          <button type="submit" className={`contact__send ${status === 'sent' ? 'is-sent' : ''}`} disabled={status === 'sending'}>
+          <button
+            type="submit"
+            className={`contact__send ${status === 'sent' ? 'is-sent' : ''}`}
+            disabled={status === 'sending'}
+          >
             {status === 'sent' ? <Check size={16} /> : <Send size={16} />}
             <span>{status === 'sending' ? t.sending : status === 'sent' ? t.sent : t.send}</span>
           </button>

@@ -203,3 +203,21 @@
     padding: 20px;
   }
 }
+.field__error {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #f87171;
+}
+
+.field.has-error input,
+.field.has-error textarea {
+  border-color: #f87171;
+}
+
+.field__count {
+  float: right;
+  font-weight: 400;
+  letter-spacing: 0;
+  opacity: 0.6;
+}

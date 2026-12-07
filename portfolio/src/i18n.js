@@ -93,6 +93,11 @@ export const T = {
       send: 'Send message',
       ok: "Thanks! I'll reply as soon as I can.",
       err: 'Something went wrong. Please try again or email me directly.',
+     msgPh: 'Tell me about your project: what you need, goals, deadline...',
+      errName: 'Please enter your real name (letters only, at least 2).',
+      errEmail: 'Please enter a valid email, e.g. name@gmail.com.',
+      errMsg: 'Please describe your project in more detail (at least 20 characters).',
+      minHint: 'min. 20',
     },
     footer: {
       tag: 'Designed with purpose. Built with curiosity.',
@@ -102,6 +107,7 @@ export const T = {
   },
 
   UZ: {
+        
     nav: { home: 'Bosh sahifa', about: 'Men haqimda', skills: "Ko'nikmalar", projects: 'Loyihalar', experience: 'Tajriba', contact: "Bog'lanish" },
     cta: 'Gaplashamiz',
     hero: {
@@ -174,6 +180,11 @@ export const T = {
       send: 'Xabar yuborish',
       ok: 'Rahmat! Imkon qadar tez javob beraman.',
       err: "Xatolik yuz berdi. Qayta urinib ko'ring yoki to'g'ridan-to'g'ri email yuboring.",
+        msgPh: "Loyihangiz haqida yozing: nima kerak, maqsad, muddat...",
+      errName: "Haqiqiy ismingizni kiriting (faqat harflar, kamida 2 ta).",
+      errEmail: "To'g'ri email kiriting, masalan: nom@gmail.com.",
+      errMsg: "Loyihangiz haqida batafsilroq yozing (kamida 20 ta belgi).",
+      minHint: 'kamida 20',
     },
     footer: {
       tag: 'Maqsad bilan loyihalangan. Qiziqish bilan yaratilgan.',
@@ -255,11 +266,17 @@ export const T = {
       send: 'Отправить сообщение',
       ok: 'Спасибо! Отвечу, как только смогу.',
       err: 'Что-то пошло не так. Попробуйте ещё раз или напишите мне на почту.',
+            msgPh: 'Расскажите о проекте: что нужно, цели, сроки...',
+      errName: 'Введите настоящее имя (только буквы, минимум 2).',
+      errEmail: 'Введите корректный email, например: name@gmail.com.',
+      errMsg: 'Опишите проект подробнее (минимум 20 символов).',
+      minHint: 'мин. 20',
     },
     footer: {
       tag: 'Продумано с целью. Создано с любопытством.',
       top: 'Наверх',
       copy: '© 2026 · Все права защищены',
     },
+    
   },
 }
