@@ -16,7 +16,7 @@ const PROJECTS = [
     stack: 'React · CSS · JavaScript',
     image: 'https://i.ibb.co/93wL5D05/image.png',
     github: 'https://github.com/Levi2433/Attack-on-titan.git',
-    live: 'https://attack-on-titan-last-update.netlify.app/',
+    live: 'https://attack-on-titan-latest-update.netlify.app/',
   },
   {
     title: 'Open Space',

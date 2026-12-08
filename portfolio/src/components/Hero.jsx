@@ -3,11 +3,6 @@ import { ArrowUpRight, Download, MapPin, Sparkles } from "lucide-react";
 import { T, useLang } from "../i18n";
 import "./Hero.css";
 
-/*
-  Rasmingiz bo'lsa:
-  import me from '../assets/me.jpg'
-  const PHOTO = me
-*/
 import me from "../assets/me.jpg";
 const PHOTO = me;
 
