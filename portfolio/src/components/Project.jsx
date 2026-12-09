@@ -25,6 +25,13 @@ const PROJECTS = [
     github: 'https://github.com/izzatilla122/Space_final.git',
     live: 'https://spacefinalproject.netlify.app/',
   },
+   {
+    title: 'StarBucks',
+    stack: 'React · CSS · JavaScript',
+    image: 'https://i.ibb.co/C5np8jCK/image.png',
+    github: 'https://github.com/Levi2433/Star-Bucks.git',
+    live: 'https://willowy-zabaione-c68da2.netlify.app/',
+   }
 ]
 
 const Projects = () => {
