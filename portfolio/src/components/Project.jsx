@@ -31,7 +31,15 @@ const PROJECTS = [
     image: 'https://i.ibb.co/C5np8jCK/image.png',
     github: 'https://github.com/Levi2433/Star-Bucks.git',
     live: 'https://willowy-zabaione-c68da2.netlify.app/',
+   },
+   {
+    title: 'Ttal',
+    stack: 'React · CSS · JavaScript',
+    image: 'https://i.ibb.co/1fr2QF2J/image.png',
+    github: 'https://github.com/Levi2433/Ttal-House.git',
+    live: 'https://ttal-house.netlify.app/#projects',
    }
+   
 ]
 
 const Projects = () => {
