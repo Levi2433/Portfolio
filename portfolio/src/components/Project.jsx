@@ -38,6 +38,13 @@ const PROJECTS = [
     image: 'https://i.ibb.co/1fr2QF2J/image.png',
     github: 'https://github.com/Levi2433/Ttal-House.git',
     live: 'https://ttal-house.netlify.app/#projects',
+   },
+   {
+    title: 'New-Year',
+    stack: 'React · CSS · JavaScript',
+    image: 'https://i.ibb.co/21PR2hyK/image.png',
+    github: 'https://github.com/Levi2433/New-Year.git',
+    live: 'https://new-years123.netlify.app/',
    }
    
 ]
