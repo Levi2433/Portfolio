@@ -16,7 +16,7 @@ const PROJECTS = [
     stack: 'React · CSS · JavaScript',
     image: 'https://i.ibb.co/93wL5D05/image.png',
     github: 'https://github.com/Levi2433/Attack-on-titan.git',
-    live: 'https://attack-on-titan-latest-update.netlify.app/',
+    live: 'https://attack-on-titan-orpin.vercel.app/',
   },
   {
     title: 'Open Space',
@@ -30,21 +30,21 @@ const PROJECTS = [
     stack: 'React · CSS · JavaScript',
     image: 'https://i.ibb.co/C5np8jCK/image.png',
     github: 'https://github.com/Levi2433/Star-Bucks.git',
-    live: 'https://willowy-zabaione-c68da2.netlify.app/',
+    live: 'https://star-bucks-brown.vercel.app/',
    },
    {
     title: 'Ttal',
     stack: 'React · CSS · JavaScript',
     image: 'https://i.ibb.co/1fr2QF2J/image.png',
     github: 'https://github.com/Levi2433/Ttal-House.git',
-    live: 'https://ttal-house.netlify.app/#projects',
+    live: 'https://ttal-house.vercel.app/',
    },
    {
     title: 'New-Year',
     stack: 'React · CSS · JavaScript',
     image: 'https://i.ibb.co/21PR2hyK/image.png',
     github: 'https://github.com/Levi2433/New-Year.git',
-    live: 'https://new-years123.netlify.app/',
+    live: 'https://new-year-six-kappa.vercel.app/',
    }
    
 ]
