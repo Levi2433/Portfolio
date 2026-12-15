@@ -6,7 +6,7 @@ import './Contact.css'
 const GITHUB = { label: 'github.com/Levi2433', href: 'https://github.com/Levi2433' }
 const TELEGRAM = { label: '@Abdul1ayevIzzatilla', href: 'https://t.me/Abdul1ayevIzzatilla' }
 const EMAIL = 'izzatillaabdullayev87@gmail.com'
-const ENDPOINT = import.meta.env.VITE_CONTACT_URL || '/.netlify/functions/contact'
+const ENDPOINT = import.meta.env.VITE_CONTACT_URL || '/api/contact'
 
 const MIN_MSG = 20
 
