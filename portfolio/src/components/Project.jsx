@@ -22,8 +22,8 @@ const PROJECTS = [
     title: 'Open Space',
     stack: 'React · CSS · JavaScript',
     image: 'https://i.ibb.co/rK6gpkS7/image.png',
-    github: 'https://github.com/izzatilla122/Space_final.git',
-    live: 'https://spacefinalproject.netlify.app/',
+    github: 'https://github.com/Levi2433/Space.git',
+    live: 'https://space123453.netlify.app/',
   },
    {
     title: 'StarBucks',
