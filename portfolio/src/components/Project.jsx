@@ -45,6 +45,13 @@ const PROJECTS = [
     image: 'https://i.ibb.co/21PR2hyK/image.png',
     github: 'https://github.com/Levi2433/New-Year.git',
     live: 'https://new-year-six-kappa.vercel.app/',
+   },
+   {
+    title: 'Plants',
+    stack: 'React · CSS · JavaScript',
+    image: 'https://i.ibb.co/j9kgmTzk/image.png',
+    github: 'https://github.com/Levi2433/Plants.git',
+    live: 'https://plants-62kd.vercel.app/',
    }
    
 ]
